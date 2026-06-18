@@ -1,3 +1,6 @@
 __pycache__/
 .ampopt/
 *.pyc
+ampopt.yaml
+ampopt-tasks*.json
+ampopt-tasks*.json.README.md
