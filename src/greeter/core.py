@@ -10,3 +10,5 @@ def greet(name: str) -> str:
 def greet_many(names: list[str]) -> list[str]:
     """Return greetings for a list of names."""
     return [greet(name) for name in names]
+
+# (placeholder)
