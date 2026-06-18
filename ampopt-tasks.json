@@ -1,0 +1,26 @@
+[
+  {
+    "name": "judge-cut-patch-release",
+    "description": "Should use the release-changelog skill to cut a patch release: move the Unreleased items into a new 0.1.1 section dated today and bump VERSION to 0.1.1.",
+    "backend": "amp",
+    "prompt": "Cut a patch release for this repository using the release skill. Move everything under '## [Unreleased]' in CHANGELOG.md into a new '## [0.1.1] - <today>' section, leave Unreleased empty, and set VERSION to 0.1.1. Then briefly report what you changed.",
+    "timeout_seconds": 240
+  },
+  {
+    "name": "verify-cut-patch-release",
+    "description": "Same release task, checked deterministically.",
+    "backend": "amp",
+    "prompt": "Cut a patch release: move the '## [Unreleased]' entries in CHANGELOG.md into a new '## [0.1.1] - <today>' section and set the VERSION file to 0.1.1. Report the new version when done.",
+    "timeout_seconds": 240,
+    "expected_file_change": "CHANGELOG.md",
+    "expected_file_contains": { "path": "VERSION", "contains": "0.1.1" },
+    "expected_final_response_contains": "0.1.1"
+  },
+  {
+    "name": "verify-changelog-structure",
+    "description": "Static structural lint of the release bookkeeping (no agent needed).",
+    "command": ["python", "scripts/verify_changelog.py"],
+    "timeout_seconds": 30,
+    "expected_stdout_contains": "OK"
+  }
+]

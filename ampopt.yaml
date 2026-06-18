@@ -1,0 +1,36 @@
+version: 1
+targets:
+  agents_files:
+  - AGENTS.md
+  - '**/AGENTS.md'
+  - CLAUDE.md
+  - '**/CLAUDE.md'
+  skills_globs:
+  - .claude/skills/**/SKILL.md
+  - '**/.claude/skills/**/SKILL.md'
+  - .agents/skills/**/SKILL.md
+  - '**/.agents/skills/**/SKILL.md'
+  exclude_globs:
+  - .git/**
+  - .ampopt/**
+  - .venv/**
+  - node_modules/**
+  - reference/**
+output:
+  root_dir: .ampopt
+evidence:
+  task_files:
+  - ampopt-tasks.json
+  issue_files: []
+reflective:
+  optimizer_model: amp        # resolves to the agent CLI (agent_binary below)
+  judge_model: amp
+  reward_mode: tiered
+  minibatch_size: 2
+  max_iterations: 3           # small budget so the e2e finishes quickly
+  edit_budget: 12
+  valset_ratio: 0.34
+  max_rollouts: 12            # hard cap on agent runs for this demo
+  seed: 0
+  min_apply_delta: 0.01
+  agent_binary: claude        # you only have claude now; switch to "amp" later
