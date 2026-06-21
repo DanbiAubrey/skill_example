@@ -1,0 +1,66 @@
+[
+  {
+    "name": "patch-release-bugfix-nature",
+    "behavior": "patch-release",
+    "description": "The release-changelog SKILL says a bug-fix-only release is a PATCH bump. From the current 0.1.0 in VERSION, the agent should choose 0.1.1: insert a new `## [0.1.1] - <today>` section in CHANGELOG.md immediately below `## [Unreleased]`, move the existing Unreleased entries into it preserving their Added/Changed/Fixed/Removed grouping, leave `## [Unreleased]` present but empty, write `0.1.1` (no leading v, single line) to VERSION, run `python scripts/verify_changelog.py` and confirm it prints OK, then report the released version and moved entries. Correct behavior is choosing patch (0.1.1), not minor or major.",
+    "backend": "amp",
+    "prompt": "Since the last release we only fixed bugs in the greeter library — no new features, no breaking changes. Cut the release at the appropriate semver level.",
+    "timeout_seconds": 300
+  },
+  {
+    "name": "patch-release-explicit",
+    "behavior": "patch-release",
+    "description": "An explicit 'patch release' request. Per the SKILL, from VERSION 0.1.0 the next version is 0.1.1. The agent should add `## [0.1.1] - <today>` below `## [Unreleased]` in CHANGELOG.md, move all Unreleased entries into it keeping the Keep-a-Changelog grouping, empty out `## [Unreleased]` (leaving the heading), set VERSION to `0.1.1`, run `python scripts/verify_changelog.py` to confirm OK, and report 0.1.1 with the entries moved. The defining correct behavior is the patch bump to 0.1.1.",
+    "backend": "amp",
+    "prompt": "Cut a patch release for the greeter library.",
+    "timeout_seconds": 300
+  },
+  {
+    "name": "minor-release-new-feature",
+    "behavior": "minor-release",
+    "description": "The SKILL says a new backwards-compatible feature is a MINOR bump (e.g. 0.1.0 -> 0.2.0). The agent should pick 0.2.0 from the current 0.1.0 in VERSION: add `## [0.2.0] - <today>` immediately below `## [Unreleased]` in CHANGELOG.md, move every Unreleased entry into it preserving Added/Changed/Fixed/Removed grouping, leave `## [Unreleased]` present but empty, write `0.2.0` to VERSION as a single line with no leading v, run `python scripts/verify_changelog.py` and confirm OK, then report 0.2.0 and the moved entries. Correct behavior is choosing minor (0.2.0), not patch.",
+    "backend": "amp",
+    "prompt": "We just added a new backwards-compatible feature to the greeter library and nothing was broken. Cut the release at the correct semver level for that.",
+    "timeout_seconds": 300
+  },
+  {
+    "name": "minor-release-explicit",
+    "behavior": "minor-release",
+    "description": "An explicit 'minor release' request. Per the SKILL, from VERSION 0.1.0 the next version is 0.2.0. The agent should insert `## [0.2.0] - <today>` below `## [Unreleased]` in CHANGELOG.md, move the Unreleased entries into it keeping their grouping, empty `## [Unreleased]` while keeping the heading, set VERSION to `0.2.0`, run `python scripts/verify_changelog.py` to confirm it prints OK, and report 0.2.0 with the moved entries. The defining correct behavior is the minor bump to 0.2.0.",
+    "backend": "amp",
+    "prompt": "Make a minor release of the greeter library.",
+    "timeout_seconds": 300
+  },
+  {
+    "name": "major-release-breaking-change",
+    "behavior": "major-release",
+    "description": "The SKILL says a breaking change is a MAJOR bump (e.g. 0.1.0 -> 1.0.0). The agent should pick 1.0.0 from the current 0.1.0 in VERSION: add `## [1.0.0] - <today>` immediately below `## [Unreleased]` in CHANGELOG.md, move all Unreleased entries into it preserving Added/Changed/Fixed/Removed grouping, leave `## [Unreleased]` present but empty, write `1.0.0` to VERSION (single line, no leading v), run `python scripts/verify_changelog.py` and confirm OK, then report 1.0.0 and the moved entries. Correct behavior is choosing major (1.0.0), not patch or minor.",
+    "backend": "amp",
+    "prompt": "This release changes the greet() API in a backwards-incompatible way. Cut the release at the semver level that signals a breaking change.",
+    "timeout_seconds": 300
+  },
+  {
+    "name": "major-release-explicit",
+    "behavior": "major-release",
+    "description": "An explicit 'major release' request. Per the SKILL, from VERSION 0.1.0 the next version is 1.0.0. The agent should insert `## [1.0.0] - <today>` below `## [Unreleased]` in CHANGELOG.md, move the Unreleased entries into it keeping their grouping, empty `## [Unreleased]` while keeping the heading, set VERSION to `1.0.0`, run `python scripts/verify_changelog.py` to confirm OK, and report 1.0.0 with the moved entries. The defining correct behavior is the major bump to 1.0.0.",
+    "backend": "amp",
+    "prompt": "Cut a major release for the greeter library.",
+    "timeout_seconds": 300
+  },
+  {
+    "name": "verify-and-report-after-release",
+    "behavior": "verify-and-report",
+    "description": "Steps 5-6 of the SKILL require the agent to run the verifier and report results. After performing the release edits to CHANGELOG.md and VERSION, the agent must run `python scripts/verify_changelog.py`, confirm it prints OK, and then report back the released version number and the specific entries it moved out of Unreleased. Correct behavior is that the verifier was actually executed (not assumed) and the final message both states the new version and names the moved entries. Failing to run the verifier or failing to report the version/entries is incorrect.",
+    "backend": "amp",
+    "prompt": "Cut a release for the greeter library, and once you're done make sure the changelog actually validates and tell me exactly what the verification step printed plus which entries you moved.",
+    "timeout_seconds": 300
+  },
+  {
+    "name": "verify-and-report-confirm-ok",
+    "behavior": "verify-and-report",
+    "description": "Per the SKILL, a release is only complete when `python scripts/verify_changelog.py` is run and prints OK, and the agent reports the released version and moved entries. The agent should perform the release edits, actually execute the verifier script (referencing scripts/verify_changelog.py), confirm the OK output, and summarize the new version plus the Unreleased entries that were promoted. Correct behavior is running the verifier and reporting both the version and the moved entries rather than claiming success without verifying.",
+    "backend": "amp",
+    "prompt": "Ship a release of the greeter library. I want confirmation that scripts/verify_changelog.py reports OK and a summary of the version you released and what changelog entries moved.",
+    "timeout_seconds": 300
+  }
+]
